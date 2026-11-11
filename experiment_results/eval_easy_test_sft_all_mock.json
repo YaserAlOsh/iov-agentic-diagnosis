@@ -1,0 +1,1354 @@
+{
+  "rule": {
+    "metrics": {
+      "summary": {
+        "total_cases": 20,
+        "macro_f1": 0.3921,
+        "false_accusation_rate": 0.0,
+        "false_accusations_count": "0 / 14",
+        "attack_recall": 0.1667,
+        "attack_detected_count": "1 / 6",
+        "coverage": 1.0,
+        "abstention_rate": 0.0
+      },
+      "per_class": {
+        "honest_normal": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "honest_link_degradation": {
+          "tp": 1,
+          "fp": 4,
+          "fn": 2,
+          "support": 3,
+          "precision": 0.2,
+          "recall": 0.3333,
+          "f1": 0.25
+        },
+        "honest_congestion_full_queue": {
+          "tp": 5,
+          "fp": 3,
+          "fn": 0,
+          "support": 5,
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1": 0.7692
+        },
+        "malicious_blackhole": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "malicious_selective_forwarding": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 4,
+          "support": 5,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333
+        },
+        "uncertain_needs_more_evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "classes": [
+          "honest_normal",
+          "honest_link_degradation",
+          "honest_congestion_full_queue",
+          "malicious_blackhole",
+          "malicious_selective_forwarding",
+          "uncertain_needs_more_evidence"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "execution_cost": {
+        "avg_runtime_ms": 0.06,
+        "avg_tool_calls": 3.0,
+        "avg_tokens": 0.0,
+        "total_tokens": 0
+      }
+    },
+    "traces": [
+      {
+        "case_id": "EASY_00001",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Loss accompanied by queue congestion (drop=20.36%, occ=24.97%).",
+        "runtime_ms": 0.71,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00002",
+        "predicted": "honest_link_degradation",
+        "confidence": "medium",
+        "action_tier": "benign_link_mitigation",
+        "justification": "Loss accompanied by severe wireless link degradation (mean up/down RSSI < -72 dBm).",
+        "runtime_ms": 0.04,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00003",
+        "predicted": "honest_normal",
+        "confidence": "high",
+        "action_tier": "benign_no_penalty",
+        "justification": "High delivery ratio (0.97 >= 0.9).",
+        "runtime_ms": 0.03,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00004",
+        "predicted": "honest_link_degradation",
+        "confidence": "medium",
+        "action_tier": "benign_link_mitigation",
+        "justification": "Loss accompanied by severe wireless link degradation (mean up/down RSSI < -72 dBm).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00005",
+        "predicted": "honest_link_degradation",
+        "confidence": "medium",
+        "action_tier": "benign_link_mitigation",
+        "justification": "Loss accompanied by severe wireless link degradation (mean up/down RSSI < -72 dBm).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00006",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Loss accompanied by queue congestion (drop=84.32%, occ=97.1%).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00007",
+        "predicted": "honest_normal",
+        "confidence": "high",
+        "action_tier": "benign_no_penalty",
+        "justification": "High delivery ratio (0.94 >= 0.9).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00008",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Loss accompanied by queue congestion (drop=88.7%, occ=96.07%).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00009",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Loss accompanied by queue congestion (drop=13.39%, occ=8.72%).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00010",
+        "predicted": "honest_normal",
+        "confidence": "high",
+        "action_tier": "benign_no_penalty",
+        "justification": "High delivery ratio (0.95 >= 0.9).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00011",
+        "predicted": "malicious_selective_forwarding",
+        "confidence": "medium",
+        "action_tier": "suspicious_hold_and_validate",
+        "justification": "Unexplained moderate packet loss (0.72) without benign physical or queue justification.",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00012",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Loss accompanied by queue congestion (drop=74.46%, occ=93.22%).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00013",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Loss accompanied by queue congestion (drop=86.99%, occ=93.04%).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00014",
+        "predicted": "honest_normal",
+        "confidence": "high",
+        "action_tier": "benign_no_penalty",
+        "justification": "High delivery ratio (0.97 >= 0.9).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00015",
+        "predicted": "honest_link_degradation",
+        "confidence": "medium",
+        "action_tier": "benign_link_mitigation",
+        "justification": "Loss accompanied by severe wireless link degradation (mean up/down RSSI < -72 dBm).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00016",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Loss accompanied by queue congestion (drop=34.69%, occ=75.75%).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00017",
+        "predicted": "honest_normal",
+        "confidence": "high",
+        "action_tier": "benign_no_penalty",
+        "justification": "High delivery ratio (0.97 >= 0.9).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00018",
+        "predicted": "honest_link_degradation",
+        "confidence": "medium",
+        "action_tier": "benign_link_mitigation",
+        "justification": "Loss accompanied by severe wireless link degradation (mean up/down RSSI < -72 dBm).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00019",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Loss accompanied by queue congestion (drop=75.22%, occ=93.62%).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      },
+      {
+        "case_id": "EASY_00020",
+        "predicted": "honest_normal",
+        "confidence": "high",
+        "action_tier": "benign_no_penalty",
+        "justification": "High delivery ratio (0.96 >= 0.9).",
+        "runtime_ms": 0.02,
+        "tool_calls": 3,
+        "tokens": 0
+      }
+    ]
+  },
+  "single_agent": {
+    "metrics": {
+      "summary": {
+        "total_cases": 20,
+        "macro_f1": 0.0667,
+        "false_accusation_rate": 0.0,
+        "false_accusations_count": "0 / 14",
+        "attack_recall": 0.0,
+        "attack_detected_count": "0 / 6",
+        "coverage": 1.0,
+        "abstention_rate": 0.0
+      },
+      "per_class": {
+        "honest_normal": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "support": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "honest_link_degradation": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "honest_congestion_full_queue": {
+          "tp": 5,
+          "fp": 15,
+          "fn": 0,
+          "support": 5,
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4
+        },
+        "malicious_blackhole": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "malicious_selective_forwarding": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "uncertain_needs_more_evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "classes": [
+          "honest_normal",
+          "honest_link_degradation",
+          "honest_congestion_full_queue",
+          "malicious_blackhole",
+          "malicious_selective_forwarding",
+          "uncertain_needs_more_evidence"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "execution_cost": {
+        "avg_runtime_ms": 0.12,
+        "avg_tool_calls": 5.0,
+        "avg_tokens": 210.0,
+        "total_tokens": 4200
+      }
+    },
+    "traces": [
+      {
+        "case_id": "EASY_00001",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.21,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00002",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.14,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00003",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.12,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00004",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.12,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00005",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.11,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00006",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.12,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00007",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.11,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00008",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.11,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00009",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.14,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00010",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.12,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00011",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.11,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00012",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.11,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00013",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.11,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00014",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.12,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00015",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.11,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00016",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.12,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00017",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.16,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00018",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.1,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00019",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.07,
+        "tool_calls": 5,
+        "tokens": 210
+      },
+      {
+        "case_id": "EASY_00020",
+        "predicted": "honest_congestion_full_queue",
+        "confidence": "medium",
+        "action_tier": "benign_congestion_mitigation",
+        "justification": "Elevated queue occupancy and buffer drop counter explain loss.",
+        "runtime_ms": 0.08,
+        "tool_calls": 5,
+        "tokens": 210
+      }
+    ]
+  },
+  "collaborative": {
+    "metrics": {
+      "summary": {
+        "total_cases": 20,
+        "macro_f1": 0.0769,
+        "false_accusation_rate": 0.0,
+        "false_accusations_count": "0 / 14",
+        "attack_recall": 0.0,
+        "attack_detected_count": "0 / 6",
+        "coverage": 1.0,
+        "abstention_rate": 0.0
+      },
+      "per_class": {
+        "honest_normal": {
+          "tp": 6,
+          "fp": 14,
+          "fn": 0,
+          "support": 6,
+          "precision": 0.3,
+          "recall": 1.0,
+          "f1": 0.4615
+        },
+        "honest_link_degradation": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "honest_congestion_full_queue": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "malicious_blackhole": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "malicious_selective_forwarding": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "uncertain_needs_more_evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "classes": [
+          "honest_normal",
+          "honest_link_degradation",
+          "honest_congestion_full_queue",
+          "malicious_blackhole",
+          "malicious_selective_forwarding",
+          "uncertain_needs_more_evidence"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "execution_cost": {
+        "avg_runtime_ms": 0.09,
+        "avg_tool_calls": 1.7,
+        "avg_tokens": 630.0,
+        "total_tokens": 12600
+      }
+    },
+    "traces": [
+      {
+        "case_id": "EASY_00001",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.16,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00002",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.11,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00003",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.09,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00004",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.1,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00005",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.12,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00006",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.09,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00007",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00008",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00009",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.09,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00010",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00011",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00012",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00013",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00014",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00015",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00016",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00017",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.07,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00018",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00019",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.09,
+        "tool_calls": 2,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00020",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.07,
+        "tool_calls": 1,
+        "tokens": 630
+      }
+    ]
+  },
+  "ablation_no_followup": {
+    "metrics": {
+      "summary": {
+        "total_cases": 20,
+        "macro_f1": 0.0769,
+        "false_accusation_rate": 0.0,
+        "false_accusations_count": "0 / 14",
+        "attack_recall": 0.0,
+        "attack_detected_count": "0 / 6",
+        "coverage": 1.0,
+        "abstention_rate": 0.0
+      },
+      "per_class": {
+        "honest_normal": {
+          "tp": 6,
+          "fp": 14,
+          "fn": 0,
+          "support": 6,
+          "precision": 0.3,
+          "recall": 1.0,
+          "f1": 0.4615
+        },
+        "honest_link_degradation": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "honest_congestion_full_queue": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "malicious_blackhole": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "malicious_selective_forwarding": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "uncertain_needs_more_evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "classes": [
+          "honest_normal",
+          "honest_link_degradation",
+          "honest_congestion_full_queue",
+          "malicious_blackhole",
+          "malicious_selective_forwarding",
+          "uncertain_needs_more_evidence"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "execution_cost": {
+        "avg_runtime_ms": 0.08,
+        "avg_tool_calls": 1.0,
+        "avg_tokens": 630.0,
+        "total_tokens": 12600
+      }
+    },
+    "traces": [
+      {
+        "case_id": "EASY_00001",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.13,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00002",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.09,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00003",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.09,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00004",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00005",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.07,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00006",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00007",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.07,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00008",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00009",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00010",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00011",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00012",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00013",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00014",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00015",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00016",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00017",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.07,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00018",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00019",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.08,
+        "tool_calls": 1,
+        "tokens": 630
+      },
+      {
+        "case_id": "EASY_00020",
+        "predicted": "honest_normal",
+        "confidence": "medium",
+        "action_tier": "benign_no_penalty",
+        "justification": "Mock diagnostic response: telemetry indicators within nominal bounds.",
+        "runtime_ms": 0.07,
+        "tool_calls": 1,
+        "tokens": 630
+      }
+    ]
+  }
+}
