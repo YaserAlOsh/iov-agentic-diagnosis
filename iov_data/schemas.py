@@ -157,8 +157,9 @@ class CaseRecord:
             duration_s=self.duration_s,
             queue_occupancy_percent_samples=report.get("queue_occupancy_percent_samples", []),
             queue_drop_percent=float(report.get("queue_drop_percent", 0.0)),
-            avg_forwarding_delay_ms=float(direct.get("avg_forwarding_delay_ms", 0.0)),
-            observed_route_change_count=int(direct.get("observed_route_change_count", 0)),
+            # `or` guards against explicit nulls in the data (1 train + 1 validation case), which crashed float().
+            avg_forwarding_delay_ms=float(direct.get("avg_forwarding_delay_ms") or 0.0),
+            observed_route_change_count=int(direct.get("observed_route_change_count") or 0),
         )
 
     def get_forwarding_packet(self) -> ForwardingSummaryPacket:
@@ -203,5 +204,6 @@ class DiagnosisOutput:
     runtime_ms: float = 0.0
     tool_calls_count: int = 0
     tokens_used: int = 0
+    llm_calls: int = 0
     workflow_name: str = ""
     error_message: Optional[str] = None
