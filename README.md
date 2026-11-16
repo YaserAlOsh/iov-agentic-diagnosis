@@ -33,5 +33,28 @@ On your experiment machine:
 python run_experiments.py --workflow collaborative --split easy_test_sft --max_samples 50 --backend remote_http --endpoint_url "https://<your-token>.share.zrok.io"
 ```
 
+### 4. Run once with a Standard OpenAI-Compatible Endpoint
+The runner reads the API key from `STRATA_API_KEY` (or `OPENAI_API_KEY`) and
+sends it as a Bearer token without storing it in the repository:
+```powershell
+$env:STRATA_API_KEY = "<your-api-key>"
+python run_experiments.py --workflow collaborative --split easy_test_sft --max_samples 1 --backend openai --endpoint_url "https://<provider-host>/v1" --model_name "<provider-model>"
+```
+Use `--workflow ablation_no_followup` for the one-time ablation run. Do not use
+`--workflow all` with a one-time quota, because it invokes four workflows.
+
+### 5. Run the Local Strata Model
+Strata is supported directly through its local OpenAI-compatible endpoint at
+`http://127.0.0.1:8080/v1`. The model name defaults to the currently reported
+loaded model (`swift-1.5-iq2_xs`):
+```powershell
+python run_experiments.py --workflow single_agent --split easy_test_sft --max_samples 1 --backend strata
+```
+This sends one request for one case and is the safest first test when only one
+large model instance is available. Requests are made sequentially; do not run
+multiple experiment processes against Strata concurrently. The collaborative
+workflow makes multiple LLM calls per case, so use it only after confirming
+Strata can handle the additional sequential requests.
+
 ## Team Coordination
 See [TEAM_PROJECT_PLAN.md](TEAM_PROJECT_PLAN.md) for detailed tasks, role definitions, and prompts for each teammate and their AI agents.

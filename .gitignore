@@ -10,3 +10,5 @@ env/
 *.log
 experiment_results/*.json
 !experiment_results/eval_easy_test_sft_all_mock.json
+artifacts/
+outputs/

@@ -44,7 +44,7 @@ def parse_args():
     )
     parser.add_argument(
         "--backend",
-        choices=["mock", "ollama", "openai", "remote_http"],
+        choices=["mock", "ollama", "openai", "strata", "remote_http"],
         default="mock",
         help="LLM backend to use",
     )
@@ -57,8 +57,25 @@ def parse_args():
     parser.add_argument(
         "--model_name",
         type=str,
-        default="llama3.1:8b",
+        default=None,
         help="Model name",
+    )
+    parser.add_argument(
+        "--max_tokens",
+        type=int,
+        default=4096,
+        help="Maximum completion tokens, including Qwen reasoning tokens",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=180.0,
+        help="LLM request timeout in seconds",
+    )
+    parser.add_argument(
+        "--disable_thinking",
+        action="store_true",
+        help="Disable Qwen thinking for faster structured JSON responses",
     )
     parser.add_argument(
         "--output_dir",
@@ -109,10 +126,20 @@ def main():
     records = adapter.load_split(args.split, max_samples=max_s)
     print(f"Loaded {len(records)} records from split: {args.split}")
 
+    backend_model_defaults = {
+        "strata": "swift-1.5-iq2_xs",
+        "ollama": "llama3.1:8b",
+    }
+    model_name = args.model_name or backend_model_defaults.get(args.backend, "llama3.1:8b")
+
     llm_client = LLMClient(
         backend=args.backend,
         endpoint_url=args.endpoint_url,
-        model_name=args.model_name,
+        model_name=model_name,
+        api_key=os.getenv("STRATA_API_KEY") or os.getenv("OPENAI_API_KEY"),
+        max_tokens=args.max_tokens,
+        timeout=args.timeout,
+        disable_thinking=args.disable_thinking,
     )
 
     workflows = (
