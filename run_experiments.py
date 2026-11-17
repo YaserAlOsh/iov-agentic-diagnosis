@@ -31,7 +31,7 @@ def parse_args():
     parser.add_argument(
         "--workflow",
         choices=["rule", "rule_farcap", "tabular_rf", "tabular_rf_full", "single_agent",
-                 "collaborative", "ablation_no_followup", "single_agent_tools", "collaborative_tools", "all"],
+                 "collaborative", "ablation_no_followup", "single_agent_tools", "collaborative_tools", "collaborative_rep", "all"],
         default="rule",
         help="Workflow to evaluate",
     )
@@ -124,6 +124,9 @@ def run_single_workflow(
         from agents.tool_calling import CollaborativeToolsWorkflow, SingleAgentToolsBaseline
         cls = SingleAgentToolsBaseline if workflow_name == "single_agent_tools" else CollaborativeToolsWorkflow
         diagnoses = cls(llm_client).diagnose_batch(records)
+    elif workflow_name == "collaborative_rep":  # 3 specialists (agents/collaborative_rep.py, prompts v4-rep)
+        from agents.collaborative_rep import CollaborativeRepWorkflow
+        diagnoses = CollaborativeRepWorkflow(llm_client).diagnose_batch(records)
     elif workflow_name == "collaborative":
         workflow = CollaborativeDiagnosisWorkflow(llm_client, allow_followup_check=True)
         diagnoses = workflow.diagnose_batch(records)
@@ -221,7 +224,7 @@ def main():
 
     # Save to disk
     # Non-LLM workflows do not touch the backend; don't label their results with it (e.g. "mock").
-    uses_llm = any(wf in ("single_agent", "collaborative", "ablation_no_followup", "single_agent_tools", "collaborative_tools") for wf in workflows)
+    uses_llm = any(wf in ("single_agent", "collaborative", "ablation_no_followup", "single_agent_tools", "collaborative_tools", "collaborative_rep") for wf in workflows)
     backend_tag = args.backend if uses_llm else "nollm"
     tag = f"_{args.run_tag}" if args.run_tag else ""
     result_file = output_dir / f"eval_{args.split}_{args.workflow}_{backend_tag}{tag}.json"

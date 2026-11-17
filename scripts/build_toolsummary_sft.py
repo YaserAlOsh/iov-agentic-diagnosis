@@ -97,7 +97,7 @@ def make_targets(raw_target: Dict[str, Any], justification: str, cross_check: bo
     return json.dumps(t, separators=(",", ":"))
 
 
-def build_split(split: str, out_path: Path, adapter: DatasetAdapter, dataset_dir: Path) -> Counter:
+def build_split(split: str, out_path: Path, adapter: DatasetAdapter, dataset_dir: Path, variant: str = "base") -> Counter:
     stats: Counter = Counter()
     src = adapter.get_file_path(split)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -123,10 +123,18 @@ def build_split(split: str, out_path: Path, adapter: DatasetAdapter, dataset_dir
             examples = [("single", sp, make_targets(raw_target, just_single, None))]
 
             # ---- task: arbitrator
-            ap = build_arbitrator_prompt(case, phy_report, mac_report, allow_followup_check=True)
-            fu = ap.meta["operational_decision_taken"]
-            just_arb = evidence_justification(fwd, phy_report, mac_report, sig, queue, chain if fu else None)
-            examples.append(("arbitrator", ap, make_targets(raw_target, just_arb, fu)))
+            if variant == "rep":
+                # 3-specialist variant (prompts v4-rep): reputation always arrives via the Reputation specialist
+                from agents.prompts_rep import build_arbitrator_rep_prompt, fallback_reputation_report
+                ap = build_arbitrator_rep_prompt(case, phy_report, mac_report, fallback_reputation_report(chain))
+                fu = False
+                just_arb = evidence_justification(fwd, phy_report, mac_report, sig, queue, chain)
+                examples.append(("arbitrator", ap, make_targets(raw_target, just_arb, None)))
+            else:
+                ap = build_arbitrator_prompt(case, phy_report, mac_report, allow_followup_check=True)
+                fu = ap.meta["operational_decision_taken"]
+                just_arb = evidence_justification(fwd, phy_report, mac_report, sig, queue, chain if fu else None)
+                examples.append(("arbitrator", ap, make_targets(raw_target, just_arb, fu)))
 
             for task, prompt, target in examples:
                 low = prompt.user.lower()
@@ -157,17 +165,21 @@ def shuffle_file(path: Path, seed: int) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset-dir", type=Path, default=ROOT / "Monitoring-Dataset")
-    ap.add_argument("--output-dir", type=Path, default=ROOT / "artifacts" / "sft_toolsummary")
+    ap.add_argument("--variant", choices=["base", "rep"], default="base",
+                    help="base = v3 prompts (Setup 1); rep = 3-specialist Arbitrator prompts (v4-rep)")
+    ap.add_argument("--output-dir", type=Path, default=None)
     ap.add_argument("--train-split", default="medium_train_sft")
     ap.add_argument("--validation-split", default="medium_validation_sft")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
+    if args.output_dir is None:
+        args.output_dir = ROOT / "artifacts" / ("sft_toolsummary" if args.variant == "base" else "sft_toolsummary_rep")
     adapter = DatasetAdapter(args.dataset_dir)
     print(f"Prompt version: {PROMPT_VERSION}")
     for name, split in (("train", args.train_split), ("validation", args.validation_split)):
         out = args.output_dir / f"{name}.jsonl"
-        st = build_split(split, out, adapter, args.dataset_dir)
+        st = build_split(split, out, adapter, args.dataset_dir, args.variant)
         shuffle_file(out, args.seed)
         n = st["single"]
         print(f"{split}: {n} cases -> {st['single'] + st['arbitrator']} examples in {out}")
