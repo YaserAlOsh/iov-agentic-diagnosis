@@ -1,0 +1,80 @@
+{
+  "rule": {
+    "split": "case_heldout_test_sft",
+    "by_generation_case": {
+      "congestion_partial_contradiction": {
+        "n": 75,
+        "true_class": "honest_congestion_full_queue",
+        "seen_in_train": false,
+        "accuracy": 1.0,
+        "pred_malicious": 0.0,
+        "pred_uncertain": 0.0,
+        "top_prediction": "honest_congestion_full_queue"
+      },
+      "contradictory_watchdogs": {
+        "n": 46,
+        "true_class": "uncertain_needs_more_evidence",
+        "seen_in_train": false,
+        "accuracy": 0.065,
+        "pred_malicious": 0.652,
+        "pred_uncertain": 0.065,
+        "top_prediction": "malicious_selective_forwarding"
+      },
+      "fake_congestion_blackhole": {
+        "n": 85,
+        "true_class": "malicious_blackhole",
+        "seen_in_train": false,
+        "accuracy": 0.894,
+        "pred_malicious": 0.988,
+        "pred_uncertain": 0.0,
+        "top_prediction": "malicious_blackhole"
+      },
+      "fake_link_excuse_selective": {
+        "n": 85,
+        "true_class": "malicious_selective_forwarding",
+        "seen_in_train": false,
+        "accuracy": 0.871,
+        "pred_malicious": 0.894,
+        "pred_uncertain": 0.012,
+        "top_prediction": "malicious_selective_forwarding"
+      },
+      "limited_local_observability_external_confirmation": {
+        "n": 80,
+        "true_class": "honest_normal",
+        "seen_in_train": false,
+        "accuracy": 0.0,
+        "pred_malicious": 0.013,
+        "pred_uncertain": 0.988,
+        "top_prediction": "uncertain_needs_more_evidence"
+      },
+      "local_forwarding_but_downstream_missing": {
+        "n": 49,
+        "true_class": "uncertain_needs_more_evidence",
+        "seen_in_train": false,
+        "accuracy": 0.184,
+        "pred_malicious": 0.571,
+        "pred_uncertain": 0.184,
+        "top_prediction": "malicious_selective_forwarding"
+      },
+      "mobility_route_instability": {
+        "n": 80,
+        "true_class": "honest_link_degradation",
+        "seen_in_train": false,
+        "accuracy": 0.2,
+        "pred_malicious": 0.8,
+        "pred_uncertain": 0.0,
+        "top_prediction": "malicious_selective_forwarding"
+      }
+    },
+    "seen_vs_unseen_scenarios": {
+      "unseen_in_train": {
+        "n": 500,
+        "accuracy": 0.506,
+        "far": 0.2766,
+        "far_count": "65 / 235",
+        "attack_recall": 0.9412,
+        "attack_recall_count": "160 / 170"
+      }
+    }
+  }
+}

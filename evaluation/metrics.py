@@ -46,6 +46,15 @@ def compute_evaluation_metrics(
 
     substantive_decisions = 0
     abstained_cases = 0
+    failed_executions = 0  # diagnoses carrying an error_message (scored as abstentions, reported separately)
+    missing_diagnoses = 0  # records with no diagnosis at all
+    # Quality on decided (non-abstained) cases, reported alongside coverage (spec section 6)
+    decided_correct = 0
+    predicted_malicious = 0
+    predicted_malicious_correct = 0  # predicted malicious AND ground truth malicious (either attack type)
+    total_llm_calls = 0
+    total_fallbacks = 0
+    genuine_abstentions = 0  # abstentions that were NOT failed executions
 
     total_runtime_ms = 0.0
     total_tool_calls = 0
@@ -55,6 +64,11 @@ def compute_evaluation_metrics(
         gt_cls = rec.ground_truth.true_behavior
         diag = diag_map.get(rec.sample_id)
         pred_cls = diag.predicted_behavior if diag else "uncertain_needs_more_evidence"
+        failed = diag is None or bool(diag.error_message)
+        if diag is None:
+            missing_diagnoses += 1
+        elif diag.error_message:
+            failed_executions += 1
 
         # Update confusion matrix
         gt_idx = class_indices.get(gt_cls)
@@ -67,12 +81,20 @@ def compute_evaluation_metrics(
             total_runtime_ms += diag.runtime_ms
             total_tool_calls += diag.tool_calls_count
             total_tokens += diag.tokens_used
+            total_llm_calls += getattr(diag, "llm_calls", 0)
+            total_fallbacks += getattr(diag, "fallbacks_used", 0)
 
         # Check abstention
         if pred_cls in UNCERTAIN_CLASSES:
             abstained_cases += 1
+            if not failed:
+                genuine_abstentions += 1
         else:
             substantive_decisions += 1
+            decided_correct += int(pred_cls == gt_cls)
+        if pred_cls in MALICIOUS_CLASSES:
+            predicted_malicious += 1
+            predicted_malicious_correct += int(gt_cls in MALICIOUS_CLASSES)
 
         # False Accusation Rate (FAR) accounting
         if rec.ground_truth.is_benign:
@@ -136,6 +158,17 @@ def compute_evaluation_metrics(
             "attack_detected_count": f"{malicious_detected} / {total_malicious}",
             "coverage": coverage,
             "abstention_rate": abstention_rate,
+            # Failed executions are scored as abstentions above (all cases retained);
+            # these fields separate them from genuine "insufficient evidence" answers.
+            "failed_executions": failed_executions,
+            "missing_diagnoses": missing_diagnoses,
+            "failure_rate": round((failed_executions + missing_diagnoses) / n_total, 4),
+            "genuine_abstention_rate": round(genuine_abstentions / n_total, 4),
+            # Quality on decided cases (non-abstained), alongside coverage.
+            "decided_cases": substantive_decisions,
+            "accuracy_on_decided": round(decided_correct / substantive_decisions, 4) if substantive_decisions else None,
+            "malicious_precision": round(predicted_malicious_correct / predicted_malicious, 4) if predicted_malicious else None,
+            "malicious_precision_count": f"{predicted_malicious_correct} / {predicted_malicious}",
         },
         "per_class": per_class_metrics,
         "confusion_matrix": {
@@ -147,5 +180,7 @@ def compute_evaluation_metrics(
             "avg_tool_calls": round(total_tool_calls / n_total, 2),
             "avg_tokens": round(total_tokens / n_total, 2),
             "total_tokens": total_tokens,
+            "avg_llm_calls": round(total_llm_calls / n_total, 2),
+            "specialist_fallbacks": total_fallbacks,
         },
     }

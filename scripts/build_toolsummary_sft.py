@@ -113,8 +113,6 @@ def build_split(split: str, out_path: Path, adapter: DatasetAdapter, dataset_dir
             sig = analyze_signal_profile(case.get_phy_packet())
             queue = analyze_queue_congestion(case.get_mac_queue_packet())
             phy_report, mac_report = fallback_phy_report(sig), fallback_mac_report(queue)
-            phy_report.update(tokens_used=0, latency_ms=0.0)  # same shape the real agents pass on
-            mac_report.update(tokens_used=0, latency_ms=0.0)
 
             # ---- task: single agent
             sp = build_single_agent_prompt(case)

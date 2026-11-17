@@ -64,7 +64,8 @@ def analyze_mobility_profile(packet: PHYEvidencePacket) -> Dict[str, Any]:
     # Compute heading displacement
     heading_change = 0.0
     if len(headings) >= 2:
-        diffs = [abs(headings[i] - headings[i - 1]) for i in range(1, len(headings))]
+        # Smallest angular difference, so a 359 -> 1 crossing counts as 2 degrees, not 358.
+        diffs = [abs((headings[i] - headings[i - 1] + 180.0) % 360.0 - 180.0) for i in range(1, len(headings))]
         heading_change = round(sum(diffs), 2)
 
     return {

@@ -211,5 +211,7 @@ class DiagnosisOutput:
     runtime_ms: float = 0.0
     tool_calls_count: int = 0
     tokens_used: int = 0
+    llm_calls: int = 0
+    fallbacks_used: int = 0  # specialist steps that fell back to the deterministic report
     workflow_name: str = ""
     error_message: Optional[str] = None

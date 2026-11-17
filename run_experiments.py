@@ -8,16 +8,20 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import platform
+import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from iov_llm.client import LLMClient
 from iov_data.adapter import DatasetAdapter
 from iov_data.schemas import DiagnosisOutput
 from tools.registry import ToolRegistry
-from baselines.pdr_rule import PDRRuleBaseline
+from baselines.pdr_rule import FARCAP_CONFIG_PATH, PDRRuleBaseline
 from baselines.single_agent import SingleAgentBaseline
+from baselines.tabular_rf import TabularRFBaseline
 from agents.collaborative_workflow import CollaborativeDiagnosisWorkflow
 from evaluation.metrics import compute_evaluation_metrics
 
@@ -26,7 +30,8 @@ def parse_args():
     parser = argparse.ArgumentParser(description="IoV Diagnosis Experiment Runner")
     parser.add_argument(
         "--workflow",
-        choices=["rule", "single_agent", "collaborative", "ablation_no_followup", "all"],
+        choices=["rule", "rule_farcap", "tabular_rf", "tabular_rf_full", "single_agent",
+                 "collaborative", "ablation_no_followup", "all"],
         default="rule",
         help="Workflow to evaluate",
     )
@@ -78,6 +83,12 @@ def parse_args():
         help="Disable Qwen thinking for faster structured JSON responses",
     )
     parser.add_argument(
+        "--run_tag",
+        type=str,
+        default="",
+        help="Optional suffix for the result file (e.g. rep1, rep2, rep3) so repeated runs do not overwrite each other",
+    )
+    parser.add_argument(
         "--output_dir",
         type=str,
         default="experiment_results",
@@ -95,7 +106,16 @@ def run_single_workflow(
     start_time = time.time()
 
     if workflow_name == "rule":
-        baseline = PDRRuleBaseline()
+        baseline = PDRRuleBaseline()  # pre-registered thresholds, tuned on validation
+        diagnoses = baseline.diagnose_batch(records)
+    elif workflow_name == "rule_farcap":
+        baseline = PDRRuleBaseline(config_path=FARCAP_CONFIG_PATH)  # validation FAR <= 0.05 operating point
+        diagnoses = baseline.diagnose_batch(records)
+    elif workflow_name == "tabular_rf":
+        baseline = TabularRFBaseline.load()  # clean feature set; train first: python -m baselines.tabular_rf
+        diagnoses = baseline.diagnose_batch(records)
+    elif workflow_name == "tabular_rf_full":
+        baseline = TabularRFBaseline.load(feature_set="full")  # disclosed sensitivity variant
         diagnoses = baseline.diagnose_batch(records)
     elif workflow_name == "single_agent":
         baseline = SingleAgentBaseline(llm_client)
@@ -143,7 +163,7 @@ def main():
     )
 
     workflows = (
-        ["rule", "single_agent", "collaborative", "ablation_no_followup"]
+        ["rule", "tabular_rf", "single_agent", "collaborative", "ablation_no_followup"]
         if args.workflow == "all"
         else [args.workflow]
     )
@@ -151,7 +171,15 @@ def main():
     all_results = {}
 
     for wf in workflows:
-        diagnoses, metrics = run_single_workflow(wf, records, llm_client)
+        try:
+            diagnoses, metrics = run_single_workflow(wf, records, llm_client)
+        except FileNotFoundError as e:
+            if args.workflow != "all":
+                raise
+            # e.g. the RF model is git-ignored and has not been trained on this machine yet
+            print(f"\nSKIPPED {wf}: {e}")
+            all_results[wf] = {"skipped": str(e)}
+            continue
         all_results[wf] = {
             "metrics": metrics,
             "traces": [
@@ -164,6 +192,12 @@ def main():
                     "runtime_ms": d.runtime_ms,
                     "tool_calls": d.tool_calls_count,
                     "tokens": d.tokens_used,
+                    "llm_calls": d.llm_calls,
+                    "fallbacks_used": d.fallbacks_used,
+                    "recommended_action": d.recommended_action,
+                    "evidence_references": d.evidence_references,
+                    "agent_disagreement": d.agent_disagreement,
+                    "error_message": d.error_message,
                 }
                 for d in diagnoses
             ],
@@ -177,11 +211,35 @@ def main():
         print(f"  Attack Recall: {summary['attack_recall']} ({summary['attack_detected_count']})")
         print(f"  Coverage: {summary['coverage']}")
         print(f"  Abstention Rate: {summary['abstention_rate']}")
+        print(f"  Failed Executions: {summary.get('failed_executions', 'n/a')}")
         cost = metrics["execution_cost"]
         print(f"  Avg Runtime: {cost['avg_runtime_ms']} ms/case | Avg Tool Calls: {cost['avg_tool_calls']}")
 
     # Save to disk
-    result_file = output_dir / f"eval_{args.split}_{args.workflow}_{args.backend}.json"
+    # Non-LLM workflows do not touch the backend; don't label their results with it (e.g. "mock").
+    uses_llm = any(wf in ("single_agent", "collaborative", "ablation_no_followup") for wf in workflows)
+    backend_tag = args.backend if uses_llm else "nollm"
+    tag = f"_{args.run_tag}" if args.run_tag else ""
+    result_file = output_dir / f"eval_{args.split}_{args.workflow}_{backend_tag}{tag}.json"
+
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parent,
+                                capture_output=True, text=True, timeout=5).stdout.strip() or None
+    except Exception:
+        commit = None
+    # Endpoint URLs are deliberately not recorded: tunnel URLs can act as access tokens.
+    all_results["_run_metadata"] = {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "split": args.split,
+        "max_samples": args.max_samples,
+        "workflow_arg": args.workflow,
+        "backend": args.backend if uses_llm else None,
+        "model_name": args.model_name if uses_llm else None,
+        "temperature": llm_client.temperature if uses_llm else None,
+        "run_tag": args.run_tag or None,
+        "git_commit": commit,
+        "python": platform.python_version(),
+    }
     with open(result_file, "w", encoding="utf-8") as f:
         json.dump(all_results, f, indent=2)
     print(f"\nFull evaluation report saved to: {result_file}")

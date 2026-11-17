@@ -1,0 +1,5 @@
+# Exact versions used for the reported baseline results (Python 3.11.9, Windows 11, CPU).
+# The RF model file is git-ignored; retraining with these versions reproduces it exactly.
+numpy==2.4.6
+scikit-learn==1.9.1   # >=1.4 is required (RandomForest handles NaN natively); 1.9.1 for bit-identical results
+joblib==1.6.0

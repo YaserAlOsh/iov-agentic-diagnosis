@@ -32,7 +32,8 @@ def capture(cases):
             rec["arbitrator_followup" if follow else "arbitrator_nofollowup"] = llm.calls[-1]
         llm = RecordingLLM()
         SingleAgentBaseline(llm).diagnose_case(c); rec["single"] = llm.calls[-1]
-        rec["fallback_phy"] = {k: v for k, v in phy.items() if k not in ("tokens_used", "latency_ms")}
-        rec["fallback_mac"] = {k: v for k, v in mac.items() if k not in ("tokens_used", "latency_ms")}
+        from agents.prompts import BOOKKEEPING_KEYS
+        rec["fallback_phy"] = {k: v for k, v in phy.items() if k not in BOOKKEEPING_KEYS}
+        rec["fallback_mac"] = {k: v for k, v in mac.items() if k not in BOOKKEEPING_KEYS}
         out[c.sample_id] = rec
     return out

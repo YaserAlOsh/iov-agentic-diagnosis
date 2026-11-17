@@ -32,8 +32,9 @@ OUT=$IOV/outputs/${OUT_NAME:-qwen35-9b-iov-lora}
 echo "git commit: $(git rev-parse --short HEAD)  model: $MODEL  out: $OUT"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
-# 1. prompt-consistency check (fails the job if prompts drifted from the golden set)
+# 1. consistency checks (fail the job early if prompts drifted or failure handling broke)
 python tests/test_prompt_builders.py
+python tests/test_agent_failures.py
 
 # 2. build tool-summary SFT data (inputs identical to inference prompts)
 python scripts/build_toolsummary_sft.py
@@ -47,3 +48,8 @@ python scripts/train_unsloth_lora.py \
   --max-seq-length 2048 --batch-size 8 --grad-accum 4 \
   --epochs "$EPOCHS" --learning-rate "$LR" --lora-rank 16 \
   --max-steps "$MAX_STEPS"
+
+# 4. merge the adapter into a plain 16-bit model that vLLM can serve (skipped for smoke tests)
+if [ "$MAX_STEPS" = "-1" ]; then
+  python scripts/merge_lora.py --adapter "$OUT" --out "$OUT-merged" || echo "WARNING: merge failed; adapter is still saved in $OUT"
+fi

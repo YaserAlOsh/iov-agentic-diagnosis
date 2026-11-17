@@ -1,0 +1,89 @@
+{
+  "params": {
+    "normal_pdr_thresh": 0.9,
+    "blackhole_pdr_thresh": 0.15,
+    "selective_pdr_thresh": 0.4,
+    "queue_occ_thresh": null,
+    "queue_drop_thresh": 60.0,
+    "rssi_thresh": -84.0,
+    "pdr_source": "local"
+  },
+  "selection": {
+    "split": "medium_validation_sft",
+    "n_cases": 1000,
+    "objective": "macro_f1 (6 classes, rounded 4dp); tie-break lower FAR; then first grid point",
+    "far_cap": 0.05,
+    "grid": {
+      "normal_pdr_thresh": [
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "blackhole_pdr_thresh": [
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3
+      ],
+      "selective_pdr_thresh": [
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "queue_occ_thresh": [
+        65.0,
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        null
+      ],
+      "queue_drop_thresh": [
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0,
+        90.0,
+        null
+      ],
+      "rssi_thresh": [
+        -95.0,
+        -92.0,
+        -90.0,
+        -88.0,
+        -86.0,
+        -84.0,
+        -82.0,
+        -80.0,
+        -78.0,
+        -76.0,
+        -74.0,
+        -72.0,
+        -70.0
+      ],
+      "pdr_source": [
+        "local",
+        "network",
+        "min"
+      ]
+    },
+    "grid_points_evaluated": 319410,
+    "validation_macro_f1": 0.6553,
+    "validation_far": 0.0279,
+    "untuned_defaults_validation_macro_f1": 0.3376,
+    "untuned_defaults_validation_far": 0.0359,
+    "tuned_at_utc": "2026-11-12T16:19:11+00:00",
+    "python": "3.11.9",
+    "numpy": "2.4.6"
+  }
+}

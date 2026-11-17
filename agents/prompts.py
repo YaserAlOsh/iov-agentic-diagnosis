@@ -28,6 +28,19 @@ v2  ARBITRATOR_SYSTEM_PROMPT only. The recommended_action menu was extended with
     Nothing else in any prompt changed. PHY, MAC and single-agent prompts are
     still byte-identical to v1. Apply v2 to ALL runs (base and fine-tuned) so
     comparisons stay fair; the final-label metrics do not depend on these fields.
+v3  (after merging Saif's branch, 2026-11-17). Text the LLM sees changed in three ways:
+    1. ARBITRATOR USER MESSAGE: specialist reports no longer include runtime
+       bookkeeping (tokens_used, latency_ms, llm_calls, llm_errors, fallback_used).
+       Previously the Arbitrator was shown token counts and latencies, which are
+       irrelevant noise and made prompts non-reproducible.
+    2. SINGLE-AGENT prompt and input are now exactly Saif's baselines/single_agent.py
+       (extra "missing_evidence" input field and one extra rule line). Not authored
+       here; this file imports them so there is a single copy.
+    3. PHY/single-agent numbers: total_heading_turn_deg is computed with Saif's
+       wrap-around fix in tools/wireless_tools.py (359->1 deg counts as 2, not 358).
+    Also not prompt text but part of the locked setup: the Arbitrator's action tier
+    and recommended_action are now derived in code from (class, confidence) via
+    baselines/common.action_for, exactly as in the single agent.
 """
 
 from __future__ import annotations
@@ -41,7 +54,15 @@ from tools.forwarding_tools import analyze_blockchain_reputation, analyze_forwar
 from tools.queue_tools import analyze_queue_congestion
 from tools.wireless_tools import analyze_mobility_profile, analyze_signal_profile
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
+
+
+# Keys agents attach to their reports for accounting; never shown to the LLM.
+BOOKKEEPING_KEYS = {"tokens_used", "latency_ms", "llm_calls", "llm_errors", "fallback_used"}
+
+
+def clean_report(report: Dict[str, Any]) -> Dict[str, Any]:
+    return {k: v for k, v in report.items() if k not in BOOKKEEPING_KEYS}
 
 
 @dataclass
@@ -117,14 +138,6 @@ Respond ONLY with valid JSON:
   "operational_cross_check_requested": true | false
 }
 """
-
-
-def _single_agent_system_prompt() -> str:
-    # Owned by baselines/single_agent.py (a teammate's file); imported, not copied,
-    # so there is a single copy. tests/test_prompt_builders.py guards against drift.
-    from baselines.single_agent import SINGLE_AGENT_SYSTEM_PROMPT
-
-    return SINGLE_AGENT_SYSTEM_PROMPT
 
 
 # --------------------------------------------------------------------------
@@ -213,8 +226,8 @@ def build_arbitrator_prompt(
         "session_id": case.session_id,
         "duration_s": case.duration_s,
         "forwarding_observations": fwd_stats,
-        "phy_specialist_report": phy_report,
-        "mac_specialist_report": mac_report,
+        "phy_specialist_report": clean_report(phy_report),
+        "mac_specialist_report": clean_report(mac_report),
         "operational_cross_check_evidence": followup_context,
     }
     user = f"Reconcile Findings for Node {case.monitored_node}:\n{json.dumps(arbitration_input, indent=2)}"
@@ -231,20 +244,10 @@ def build_arbitrator_prompt(
 
 
 def build_single_agent_prompt(case: CaseRecord) -> PromptBundle:
-    sig_stats = analyze_signal_profile(case.get_phy_packet())
-    mob_stats = analyze_mobility_profile(case.get_phy_packet())
-    queue_stats = analyze_queue_congestion(case.get_mac_queue_packet())
-    fwd_stats = analyze_forwarding_outcomes(case.get_forwarding_packet())
-    chain_stats = analyze_blockchain_reputation(case.get_blockchain_packet())
-    all_evidence = {
-        "monitored_node": case.monitored_node,
-        "session_id": case.session_id,
-        "duration_s": case.duration_s,
-        "signal_profile": sig_stats,
-        "mobility_profile": mob_stats,
-        "queue_profile": queue_stats,
-        "forwarding_profile": fwd_stats,
-        "blockchain_profile": chain_stats,
-    }
-    user = f"Full Node Telemetry:\n{json.dumps(all_evidence, indent=2)}"
-    return PromptBundle(_single_agent_system_prompt(), user, {"tool_calls": 5})
+    # System prompt and evidence come from the baseline's own module (Saif's file)
+    # so this builder can never drift from what SingleAgentBaseline sends.
+    from baselines.single_agent import SINGLE_AGENT_SYSTEM_PROMPT, SingleAgentBaseline
+
+    evidence = SingleAgentBaseline.gather_evidence(case)
+    user = f"Full Node Telemetry:\n{json.dumps(evidence, indent=2)}"
+    return PromptBundle(SINGLE_AGENT_SYSTEM_PROMPT, user, {"tool_calls": 5})
