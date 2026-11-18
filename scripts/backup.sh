@@ -12,7 +12,7 @@ NAME=backup_$LABEL
 B=$IOV/backups/$NAME
 
 [ -d experiment_results ] || { echo "Run from the repo root (experiment_results/ not found)"; exit 1; }
-mkdir -p "$B"
+mkdir -p "$B/adapters"
 
 # LoRA adapters (all variants), without training checkpoints or merged models
 for d in "$IOV"/outputs/*/; do
