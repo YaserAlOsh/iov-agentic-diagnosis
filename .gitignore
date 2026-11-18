@@ -15,3 +15,6 @@ outputs/
 
 # Trained baseline model (22 MB, rebuilt in ~1.5 min: python -m baselines.tabular_rf)
 baselines/models/
+
+# private session handoff notes (HPC paths/account)
+notes/
