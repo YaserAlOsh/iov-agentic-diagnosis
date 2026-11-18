@@ -1,0 +1,160 @@
+{
+ "_run_metadata": {
+  "timestamp_utc": "2026-11-17T21:35:46+00:00",
+  "split": "medium_test_sft",
+  "max_samples": 0,
+  "workflow_arg": "collaborative",
+  "backend": "openai",
+  "model_name": "qwen-iov",
+  "temperature": 0.0,
+  "run_tag": "base",
+  "git_commit": "01c19bb3c7fed2113aa398104b6afaabcbf36387",
+  "python": "3.12.13"
+ },
+ "collaborative": {
+  "metrics": {
+   "summary": {
+    "total_cases": 1000,
+    "macro_f1": 0.2755,
+    "false_accusation_rate": 0.002,
+    "false_accusations_count": "1 / 499",
+    "attack_recall": 0.0,
+    "attack_detected_count": "0 / 332",
+    "coverage": 0.735,
+    "abstention_rate": 0.265,
+    "failed_executions": 0,
+    "missing_diagnoses": 0,
+    "failure_rate": 0.0,
+    "genuine_abstention_rate": 0.265,
+    "decided_cases": 735,
+    "accuracy_on_decided": 0.4177,
+    "malicious_precision": 0.0,
+    "malicious_precision_count": "0 / 1"
+   },
+   "per_class": {
+    "honest_normal": {
+     "tp": 70,
+     "fp": 2,
+     "fn": 108,
+     "support": 178,
+     "precision": 0.9722,
+     "recall": 0.3933,
+     "f1": 0.56
+    },
+    "honest_link_degradation": {
+     "tp": 82,
+     "fp": 199,
+     "fn": 84,
+     "support": 166,
+     "precision": 0.2918,
+     "recall": 0.494,
+     "f1": 0.3669
+    },
+    "honest_congestion_full_queue": {
+     "tp": 155,
+     "fp": 226,
+     "fn": 0,
+     "support": 155,
+     "precision": 0.4068,
+     "recall": 1.0,
+     "f1": 0.5784
+    },
+    "malicious_blackhole": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 166,
+     "support": 166,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "malicious_selective_forwarding": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 166,
+     "support": 166,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "uncertain_needs_more_evidence": {
+     "tp": 32,
+     "fp": 233,
+     "fn": 137,
+     "support": 169,
+     "precision": 0.1208,
+     "recall": 0.1893,
+     "f1": 0.1475
+    }
+   },
+   "confusion_matrix": {
+    "classes": [
+     "honest_normal",
+     "honest_link_degradation",
+     "honest_congestion_full_queue",
+     "malicious_blackhole",
+     "malicious_selective_forwarding",
+     "uncertain_needs_more_evidence"
+    ],
+    "matrix": [
+     [
+      70,
+      5,
+      0,
+      0,
+      0,
+      103
+     ],
+     [
+      2,
+      82,
+      33,
+      1,
+      0,
+      48
+     ],
+     [
+      0,
+      0,
+      155,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      68,
+      46,
+      0,
+      0,
+      52
+     ],
+     [
+      0,
+      58,
+      78,
+      0,
+      0,
+      30
+     ],
+     [
+      0,
+      68,
+      69,
+      0,
+      0,
+      32
+     ]
+    ]
+   },
+   "execution_cost": {
+    "avg_runtime_ms": 2346.92,
+    "avg_tool_calls": 1.05,
+    "avg_tokens": 2461.78,
+    "total_tokens": 2461780,
+    "avg_llm_calls": 3.0,
+    "specialist_fallbacks": 0
+   }
+  }
+ }
+}

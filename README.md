@@ -56,5 +56,11 @@ multiple experiment processes against Strata concurrently. The collaborative
 workflow makes multiple LLM calls per case, so use it only after confirming
 Strata can handle the additional sequential requests.
 
+## Project Status
+See [PROGRESS.md](PROGRESS.md) for what is done, what is running and what is still open, with the headline results.
+All LLM run metrics and confusion matrices: [results/RESULTS_TABLE.md](results/RESULTS_TABLE.md) and `results/llm_metrics/`.
+Fine-tuning track write-ups: [docs/HANDOFF_REPORT_LEAD.md](docs/HANDOFF_REPORT_LEAD.md) (for the report) and
+[docs/PRESENTATION_GUIDE.md](docs/PRESENTATION_GUIDE.md) (talking points).
+
 ## Team Coordination
 See [TEAM_PROJECT_PLAN.md](TEAM_PROJECT_PLAN.md) for detailed tasks, role definitions, and prompts for each teammate and their AI agents.

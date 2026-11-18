@@ -1,0 +1,160 @@
+{
+ "_run_metadata": {
+  "timestamp_utc": "2026-11-17T19:02:05+00:00",
+  "split": "medium_validation_sft",
+  "max_samples": 0,
+  "workflow_arg": "single_agent",
+  "backend": "openai",
+  "model_name": "qwen-iov",
+  "temperature": 0.0,
+  "run_tag": "lora",
+  "git_commit": "57f965cd7bf62942ef4f601b0b9602fa7cda46e5",
+  "python": "3.12.13"
+ },
+ "single_agent": {
+  "metrics": {
+   "summary": {
+    "total_cases": 1000,
+    "macro_f1": 0.9048,
+    "false_accusation_rate": 0.0279,
+    "false_accusations_count": "14 / 501",
+    "attack_recall": 0.8713,
+    "attack_detected_count": "291 / 334",
+    "coverage": 0.864,
+    "abstention_rate": 0.136,
+    "failed_executions": 0,
+    "missing_diagnoses": 0,
+    "failure_rate": 0.0,
+    "genuine_abstention_rate": 0.136,
+    "decided_cases": 864,
+    "accuracy_on_decided": 0.8958,
+    "malicious_precision": 0.9009,
+    "malicious_precision_count": "291 / 323"
+   },
+   "per_class": {
+    "honest_normal": {
+     "tp": 177,
+     "fp": 1,
+     "fn": 1,
+     "support": 178,
+     "precision": 0.9944,
+     "recall": 0.9944,
+     "f1": 0.9944
+    },
+    "honest_link_degradation": {
+     "tp": 151,
+     "fp": 56,
+     "fn": 16,
+     "support": 167,
+     "precision": 0.7295,
+     "recall": 0.9042,
+     "f1": 0.8075
+    },
+    "honest_congestion_full_queue": {
+     "tp": 156,
+     "fp": 0,
+     "fn": 0,
+     "support": 156,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "malicious_blackhole": {
+     "tp": 165,
+     "fp": 0,
+     "fn": 2,
+     "support": 167,
+     "precision": 1.0,
+     "recall": 0.988,
+     "f1": 0.994
+    },
+    "malicious_selective_forwarding": {
+     "tp": 125,
+     "fp": 33,
+     "fn": 42,
+     "support": 167,
+     "precision": 0.7911,
+     "recall": 0.7485,
+     "f1": 0.7692
+    },
+    "uncertain_needs_more_evidence": {
+     "tp": 130,
+     "fp": 6,
+     "fn": 35,
+     "support": 165,
+     "precision": 0.9559,
+     "recall": 0.7879,
+     "f1": 0.8638
+    }
+   },
+   "confusion_matrix": {
+    "classes": [
+     "honest_normal",
+     "honest_link_degradation",
+     "honest_congestion_full_queue",
+     "malicious_blackhole",
+     "malicious_selective_forwarding",
+     "uncertain_needs_more_evidence"
+    ],
+    "matrix": [
+     [
+      177,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      151,
+      0,
+      0,
+      14,
+      1
+     ],
+     [
+      0,
+      0,
+      156,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      165,
+      1,
+      1
+     ],
+     [
+      0,
+      38,
+      0,
+      0,
+      125,
+      4
+     ],
+     [
+      0,
+      17,
+      0,
+      0,
+      18,
+      130
+     ]
+    ]
+   },
+   "execution_cost": {
+    "avg_runtime_ms": 739.67,
+    "avg_tool_calls": 5.0,
+    "avg_tokens": 1291.26,
+    "total_tokens": 1291261,
+    "avg_llm_calls": 1.0,
+    "specialist_fallbacks": 0
+   }
+  }
+ }
+}
