@@ -10,3 +10,25 @@ env/
 *.log
 experiment_results/*.json
 !experiment_results/eval_easy_test_sft_all_mock.json
+artifacts/
+outputs/
+
+# Trained baseline model (22 MB, rebuilt in ~1.5 min: python -m baselines.tabular_rf)
+baselines/models/
+
+# private session handoff notes (HPC paths/account)
+notes/
+
+# Backup tarballs (contain private notes and adapters)
+*.tar.gz
+
+# HPC logs, caches, smoke test outputs, and secrets
+logs/
+unsloth_compiled_cache/
+.pytest_cache/
+smoke_*.out
+smoke.batch
+smoke.sbatch
+.env
+*.pem
+*.key

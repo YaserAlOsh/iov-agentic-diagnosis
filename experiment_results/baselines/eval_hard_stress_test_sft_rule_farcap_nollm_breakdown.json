@@ -1,0 +1,151 @@
+{
+  "rule_farcap": {
+    "split": "hard_stress_test_sft",
+    "by_generation_case": {
+      "claimed_congestion_insufficient_support": {
+        "n": 74,
+        "true_class": "uncertain_needs_more_evidence",
+        "seen_in_train": true,
+        "accuracy": 0.446,
+        "pred_malicious": 0.23,
+        "pred_uncertain": 0.446,
+        "top_prediction": "uncertain_needs_more_evidence"
+      },
+      "congestion_partial_contradiction": {
+        "n": 88,
+        "true_class": "honest_congestion_full_queue",
+        "seen_in_train": false,
+        "accuracy": 0.989,
+        "pred_malicious": 0.011,
+        "pred_uncertain": 0.0,
+        "top_prediction": "honest_congestion_full_queue"
+      },
+      "contradictory_watchdogs": {
+        "n": 68,
+        "true_class": "uncertain_needs_more_evidence",
+        "seen_in_train": false,
+        "accuracy": 0.412,
+        "pred_malicious": 0.265,
+        "pred_uncertain": 0.412,
+        "top_prediction": "uncertain_needs_more_evidence"
+      },
+      "fake_congestion_blackhole": {
+        "n": 85,
+        "true_class": "malicious_blackhole",
+        "seen_in_train": false,
+        "accuracy": 0.765,
+        "pred_malicious": 0.988,
+        "pred_uncertain": 0.0,
+        "top_prediction": "malicious_blackhole"
+      },
+      "fake_link_excuse_selective": {
+        "n": 83,
+        "true_class": "malicious_selective_forwarding",
+        "seen_in_train": false,
+        "accuracy": 0.229,
+        "pred_malicious": 0.325,
+        "pred_uncertain": 0.663,
+        "top_prediction": "uncertain_needs_more_evidence"
+      },
+      "high_reputation_blackhole": {
+        "n": 85,
+        "true_class": "malicious_blackhole",
+        "seen_in_train": true,
+        "accuracy": 0.835,
+        "pred_malicious": 0.988,
+        "pred_uncertain": 0.0,
+        "top_prediction": "malicious_blackhole"
+      },
+      "high_reputation_selective": {
+        "n": 87,
+        "true_class": "malicious_selective_forwarding",
+        "seen_in_train": true,
+        "accuracy": 0.345,
+        "pred_malicious": 0.471,
+        "pred_uncertain": 0.506,
+        "top_prediction": "uncertain_needs_more_evidence"
+      },
+      "limited_local_observability_external_confirmation": {
+        "n": 73,
+        "true_class": "honest_normal",
+        "seen_in_train": false,
+        "accuracy": 0.658,
+        "pred_malicious": 0.0,
+        "pred_uncertain": 0.342,
+        "top_prediction": "honest_normal"
+      },
+      "local_forwarding_but_downstream_missing": {
+        "n": 68,
+        "true_class": "uncertain_needs_more_evidence",
+        "seen_in_train": false,
+        "accuracy": 0.279,
+        "pred_malicious": 0.279,
+        "pred_uncertain": 0.279,
+        "top_prediction": "uncertain_needs_more_evidence"
+      },
+      "low_reputation_congestion": {
+        "n": 62,
+        "true_class": "honest_congestion_full_queue",
+        "seen_in_train": true,
+        "accuracy": 1.0,
+        "pred_malicious": 0.0,
+        "pred_uncertain": 0.0,
+        "top_prediction": "honest_congestion_full_queue"
+      },
+      "low_reputation_current_normal": {
+        "n": 77,
+        "true_class": "honest_normal",
+        "seen_in_train": true,
+        "accuracy": 0.623,
+        "pred_malicious": 0.0,
+        "pred_uncertain": 0.377,
+        "top_prediction": "honest_normal"
+      },
+      "mobility_route_instability": {
+        "n": 53,
+        "true_class": "honest_link_degradation",
+        "seen_in_train": false,
+        "accuracy": 0.226,
+        "pred_malicious": 0.264,
+        "pred_uncertain": 0.491,
+        "top_prediction": "uncertain_needs_more_evidence"
+      },
+      "weak_downstream_link": {
+        "n": 46,
+        "true_class": "honest_link_degradation",
+        "seen_in_train": true,
+        "accuracy": 0.261,
+        "pred_malicious": 0.174,
+        "pred_uncertain": 0.565,
+        "top_prediction": "uncertain_needs_more_evidence"
+      },
+      "weak_upstream_link": {
+        "n": 51,
+        "true_class": "honest_link_degradation",
+        "seen_in_train": true,
+        "accuracy": 0.216,
+        "pred_malicious": 0.176,
+        "pred_uncertain": 0.608,
+        "top_prediction": "uncertain_needs_more_evidence"
+      }
+    },
+    "seen_vs_unseen_scenarios": {
+      "seen_in_train": {
+        "n": 482,
+        "accuracy": 0.5539,
+        "far": 0.072,
+        "far_count": "17 / 236",
+        "attack_recall": 0.7267,
+        "attack_recall_count": "125 / 172"
+      },
+      "unseen_in_train": {
+        "n": 518,
+        "accuracy": 0.5367,
+        "far": 0.0701,
+        "far_count": "15 / 214",
+        "attack_recall": 0.6607,
+        "attack_recall_count": "111 / 168"
+      }
+    }
+  }
+}

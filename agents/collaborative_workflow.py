@@ -11,14 +11,16 @@ from iov_data.schemas import CaseRecord, DiagnosisOutput
 from .phy_agent import PHYSpecialistAgent
 from .mac_agent import MACSpecialistAgent
 from .arbitrator import ArbitratorAgent
+from .llm_utils import JSONCaller
 
 
 class CollaborativeDiagnosisWorkflow:
     def __init__(self, llm_client: LLMClient, allow_followup_check: bool = True):
         self.llm = llm_client
-        self.phy_agent = PHYSpecialistAgent(llm_client)
-        self.mac_agent = MACSpecialistAgent(llm_client)
-        self.arbitrator = ArbitratorAgent(llm_client, allow_followup_check=allow_followup_check)
+        caller = JSONCaller.wrap(llm_client)  # one shared caller: common retry policy + circuit breaker
+        self.phy_agent = PHYSpecialistAgent(caller)
+        self.mac_agent = MACSpecialistAgent(caller)
+        self.arbitrator = ArbitratorAgent(caller, allow_followup_check=allow_followup_check)
         self.allow_followup = allow_followup_check
 
     def diagnose_case(self, case: CaseRecord) -> DiagnosisOutput:

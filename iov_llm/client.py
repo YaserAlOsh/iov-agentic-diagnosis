@@ -42,13 +42,14 @@ class LLMClient:
         endpoint_url: Optional[str] = None,
         model_name: str = "llama3.1:8b",
         api_key: Optional[str] = None,
-        timeout: float = 60.0,
+        timeout: float = 180.0,
         temperature: float = 0.0,
-        max_tokens: int = 1024,
+        max_tokens: int = 4096,
+        disable_thinking: bool = False,
     ):
         """
         Args:
-            backend: 'ollama', 'openai', 'remote_http', or 'mock'.
+            backend: 'ollama', 'openai', 'strata', 'remote_http', or 'mock'.
             endpoint_url: Base URL (e.g., 'http://localhost:11434', 'https://your-tunnel.zrok.io', 'https://api.openai.com/v1').
             model_name: Model identifier (e.g. 'llama3.1:8b', 'qwen2.5:7b').
             api_key: Optional API key or bearer token.
@@ -62,6 +63,7 @@ class LLMClient:
         self.timeout = timeout
         self.temperature = temperature
         self.max_tokens = max_tokens
+        self.disable_thinking = disable_thinking
 
         # Set default endpoints based on backend
         if endpoint_url:
@@ -69,8 +71,10 @@ class LLMClient:
         else:
             if self.backend == "ollama":
                 self.endpoint_url = "http://localhost:11434"
-            elif self.backend == "openai":
+            elif self.backend in ("openai", "strata"):
                 self.endpoint_url = "http://localhost:11434/v1"
+                if self.backend == "strata":
+                    self.endpoint_url = "http://127.0.0.1:8080/v1"
             elif self.backend == "remote_http":
                 self.endpoint_url = "http://localhost:8000"
             else:
@@ -100,10 +104,10 @@ class LLMClient:
             response = self._chat_mock(formatted_messages, schema)
         elif self.backend == "ollama":
             response = self._chat_ollama(formatted_messages, json_mode)
-        elif self.backend in ("openai", "remote_http"):
+        elif self.backend in ("openai", "strata", "remote_http"):
             response = self._chat_openai_compatible(formatted_messages, json_mode)
         else:
-            raise ValueError(f"Unsupported backend: {self.backend}. Choose 'ollama', 'openai', 'remote_http', or 'mock'.")
+            raise ValueError(f"Unsupported backend: {self.backend}. Choose 'ollama', 'openai', 'strata', 'remote_http', or 'mock'.")
 
         latency_ms = (time.perf_counter() - start_time) * 1000.0
         response.latency_ms = round(latency_ms, 2)
@@ -111,8 +115,12 @@ class LLMClient:
         response.backend = self.backend
 
         # Attempt to parse JSON content if requested or detected
-        if json_mode and response.content:
+        if json_mode:
             response.parsed_json = self._extract_json(response.content)
+            if response.parsed_json is None:
+                reasoning_content = response.raw_response.get("reasoning_content", "")
+                if reasoning_content:
+                    response.parsed_json = self._extract_json(reasoning_content)
 
         return response
 
@@ -165,6 +173,8 @@ class LLMClient:
         }
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
+        if self.disable_thinking:
+            payload["chat_template_kwargs"] = {"enable_thinking": False}
 
         data_bytes = json.dumps(payload).encode("utf-8")
         headers = {"Content-Type": "application/json"}
@@ -179,7 +189,9 @@ class LLMClient:
             raise ConnectionError(f"Failed to connect to OpenAI-compatible endpoint at {url}: {e}")
 
         choice = resp_data.get("choices", [{}])[0]
-        content = choice.get("message", {}).get("content", "")
+        message = choice.get("message", {})
+        content = message.get("content", "")
+        reasoning_content = message.get("reasoning_content", "")
         usage = resp_data.get("usage", {})
         prompt_tokens = usage.get("prompt_tokens", 0)
         completion_tokens = usage.get("completion_tokens", 0)
@@ -187,7 +199,10 @@ class LLMClient:
 
         return LLMResponse(
             content=content,
-            raw_response=resp_data,
+            raw_response={
+                **resp_data,
+                "reasoning_content": reasoning_content,
+            },
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
             total_tokens=total_tokens,

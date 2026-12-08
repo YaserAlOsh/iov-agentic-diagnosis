@@ -58,6 +58,14 @@ class GroundTruth:
         return self.true_behavior in UNCERTAIN_CLASSES
 
 
+def _num(value: Any, default: float = 0.0) -> float:
+    """float() that tolerates None / missing values (e.g. null delay in raw data)."""
+    try:
+        return default if value is None else float(value)
+    except (TypeError, ValueError):
+        return default
+
+
 @dataclass
 class PHYEvidencePacket:
     sample_id: str
@@ -156,9 +164,9 @@ class CaseRecord:
             monitored_node=self.monitored_node,
             duration_s=self.duration_s,
             queue_occupancy_percent_samples=report.get("queue_occupancy_percent_samples", []),
-            queue_drop_percent=float(report.get("queue_drop_percent", 0.0)),
-            avg_forwarding_delay_ms=float(direct.get("avg_forwarding_delay_ms", 0.0)),
-            observed_route_change_count=int(direct.get("observed_route_change_count", 0)),
+            queue_drop_percent=_num(report.get("queue_drop_percent")),
+            avg_forwarding_delay_ms=_num(direct.get("avg_forwarding_delay_ms")),
+            observed_route_change_count=int(_num(direct.get("observed_route_change_count"))),
         )
 
     def get_forwarding_packet(self) -> ForwardingSummaryPacket:
@@ -171,10 +179,10 @@ class CaseRecord:
             session_id=self.session_id,
             monitored_node=self.monitored_node,
             duration_s=self.duration_s,
-            packets_overheard_received=int(direct.get("packets_overheard_received", 0)),
-            packets_overheard_forwarded=int(direct.get("packets_overheard_forwarded", 0)),
-            upstream_sent_counter=int(other.get("upstream_sent_counter", 0)),
-            downstream_received_counter=int(other.get("downstream_received_counter", 0)),
+            packets_overheard_received=int(_num(direct.get("packets_overheard_received"))),
+            packets_overheard_forwarded=int(_num(direct.get("packets_overheard_forwarded"))),
+            upstream_sent_counter=int(_num(other.get("upstream_sent_counter"))),
+            downstream_received_counter=int(_num(other.get("downstream_received_counter"))),
             other_watchdog_reports=other.get("watchdog_reports", []),
         )
 
@@ -184,7 +192,7 @@ class CaseRecord:
         return BlockchainContextPacket(
             sample_id=self.sample_id,
             monitored_node=self.monitored_node,
-            historical_reputation_score=float(chain.get("historical_reputation_score", 0.5)),
+            historical_reputation_score=_num(chain.get("historical_reputation_score"), 0.5),
             payment_status=str(chain.get("payment_status", "pending")),
             historical_por_summary=str(chain.get("historical_por_summary", "insufficient_history")),
         )
@@ -203,5 +211,7 @@ class DiagnosisOutput:
     runtime_ms: float = 0.0
     tool_calls_count: int = 0
     tokens_used: int = 0
+    llm_calls: int = 0
+    fallbacks_used: int = 0  # specialist steps that fell back to the deterministic report
     workflow_name: str = ""
     error_message: Optional[str] = None
