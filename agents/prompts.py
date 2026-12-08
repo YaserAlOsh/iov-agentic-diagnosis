@@ -46,6 +46,7 @@ v3  (after merging Saif's branch, 2026-11-17). Text the LLM sees changed in thre
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from typing import Any, Dict, Optional
 
@@ -63,6 +64,13 @@ BOOKKEEPING_KEYS = {"tokens_used", "latency_ms", "llm_calls", "llm_errors", "fal
 
 def clean_report(report: Dict[str, Any]) -> Dict[str, Any]:
     return {k: v for k, v in report.items() if k not in BOOKKEEPING_KEYS}
+
+
+def maybe_strip_flags(stats: Dict[str, Any]) -> Dict[str, Any]:
+    """When IOV_NO_TOOL_FLAGS=1, remove hard-coded boolean indicator flags from tool outputs."""
+    if os.environ.get("IOV_NO_TOOL_FLAGS") != "1":
+        return stats
+    return {k: v for k, v in stats.items() if not isinstance(v, bool)}
 
 
 @dataclass
@@ -174,8 +182,8 @@ def build_phy_prompt(case: CaseRecord) -> PromptBundle:
     telemetry_summary = {
         "monitored_node": case.monitored_node,
         "duration_s": case.duration_s,
-        "signal_statistics": sig_stats,
-        "mobility_statistics": mob_stats,
+        "signal_statistics": maybe_strip_flags(sig_stats),
+        "mobility_statistics": maybe_strip_flags(mob_stats),
     }
     user = f"Case Telemetry for PHY Evaluation:\n{json.dumps(telemetry_summary, indent=2)}"
     return PromptBundle(PHY_SYSTEM_PROMPT, user, {"sig_stats": sig_stats, "mob_stats": mob_stats})
@@ -186,7 +194,7 @@ def build_mac_prompt(case: CaseRecord) -> PromptBundle:
     telemetry_summary = {
         "monitored_node": case.monitored_node,
         "duration_s": case.duration_s,
-        "queue_statistics": queue_stats,
+        "queue_statistics": maybe_strip_flags(queue_stats),
     }
     user = f"Case Telemetry for MAC & Queue Evaluation:\n{json.dumps(telemetry_summary, indent=2)}"
     return PromptBundle(MAC_SYSTEM_PROMPT, user, {"queue_stats": queue_stats})
@@ -215,17 +223,17 @@ def build_arbitrator_prompt(
         operational_decision_taken = True
         chain_stats = analyze_blockchain_reputation(case.get_blockchain_packet())
         tool_calls += 1
-        followup_context = {
+        followup_context = maybe_strip_flags({
             "cross_watchdog_discrepancy": fwd_stats["watchdog_discrepancy"],
             "peer_average_pdr": fwd_stats["peer_average_pdr"],
-            "blockchain_reputation": chain_stats,
-        }
+            "blockchain_reputation": maybe_strip_flags(chain_stats),
+        })
 
     arbitration_input = {
         "monitored_node": case.monitored_node,
         "session_id": case.session_id,
         "duration_s": case.duration_s,
-        "forwarding_observations": fwd_stats,
+        "forwarding_observations": maybe_strip_flags(fwd_stats),
         "phy_specialist_report": clean_report(phy_report),
         "mac_specialist_report": clean_report(mac_report),
         "operational_cross_check_evidence": followup_context,

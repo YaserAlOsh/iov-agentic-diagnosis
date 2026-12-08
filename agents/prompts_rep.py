@@ -29,7 +29,7 @@ from baselines.single_agent import missing_evidence
 from iov_data.schemas import CaseRecord
 from tools.forwarding_tools import analyze_blockchain_reputation, analyze_forwarding_outcomes
 
-from .prompts import ARBITRATOR_SYSTEM_PROMPT, PromptBundle, clean_report
+from .prompts import ARBITRATOR_SYSTEM_PROMPT, PromptBundle, clean_report, maybe_strip_flags
 
 PROMPT_VERSION_REP = "v4-rep"
 
@@ -66,7 +66,7 @@ def build_reputation_prompt(case: CaseRecord) -> PromptBundle:
     chain_stats = analyze_blockchain_reputation(case.get_blockchain_packet())
     summary = {
         "monitored_node": case.monitored_node,
-        "blockchain_statistics": chain_stats,
+        "blockchain_statistics": maybe_strip_flags(chain_stats),
         "missing_evidence": [m for m in missing_evidence(case) if m.startswith("blockchain_read.")],
     }
     user = f"Ledger Evidence for Reputation Evaluation:\n{json.dumps(summary, indent=2)}"
@@ -80,7 +80,7 @@ def build_arbitrator_rep_prompt(case: CaseRecord, phy_report: Dict[str, Any], ma
         "monitored_node": case.monitored_node,
         "session_id": case.session_id,
         "duration_s": case.duration_s,
-        "forwarding_observations": fwd_stats,
+        "forwarding_observations": maybe_strip_flags(fwd_stats),
         "phy_specialist_report": clean_report(phy_report),
         "mac_specialist_report": clean_report(mac_report),
         "reputation_specialist_report": clean_report(rep_report),

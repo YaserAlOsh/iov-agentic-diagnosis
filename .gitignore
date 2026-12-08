@@ -21,3 +21,14 @@ notes/
 
 # Backup tarballs (contain private notes and adapters)
 *.tar.gz
+
+# HPC logs, caches, smoke test outputs, and secrets
+logs/
+unsloth_compiled_cache/
+.pytest_cache/
+smoke_*.out
+smoke.batch
+smoke.sbatch
+.env
+*.pem
+*.key

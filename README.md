@@ -1,6 +1,13 @@
-# IoV Forwarding Degradation Diagnosis (COSC 630/788)
+# Evidence-Based Forwarding Diagnosis in Internet of Vehicles Networks
+
+**COSC 630/788 Advanced Computer Networks | Khalifa University | Saif Aljneibi, Yaser Alesh, Yiwen Xiong**
 
 A collaborative multi-agent diagnostic framework for identifying forwarding misbehavior (blackhole and selective forwarding attacks) versus benign network impairments (wireless fading and queue congestion) in crowdsourced Internet of Vehicles (IoV) networks.
+
+## Submission Packages
+
+- **`IoV_Submission_Package.zip`** (Main Package): Contains the full source code (`iov-agentic-diagnosis/`), dataset (`Monitoring-Dataset/`), tests, scripts, consolidated evaluation metrics (`experiment_results/all_results_metrics.csv`, `experiment_results/summary_table.md`), and final reports/presentations (`iov_complete/`).
+- **`IoV_LoRA_Adapters.zip`** (Adapter Weights — Separate Archive): Contains the 5 fine-tuned Qwen3.5 LoRA adapter weight directories (`qwen35-4b-iov-lora-rep`, `qwen35-9b-iov-lora`, `qwen35-9b-iov-lora-rep`, `qwen35-9b-iov-lora-rep-noflags`, `qwen35-27b-iov-lora-rep`) with `adapter_model.safetensors`, `adapter_config.json`, and tokenizer/template files (intermediate checkpoints and merged full-model weights are excluded).
 
 ## Features
 - **Strict Ground-Truth Isolation**: Agents receive only telemetry slices; labels are kept strictly evaluator-side.

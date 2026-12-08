@@ -149,16 +149,18 @@ class SingleAgentBaseline:
 
     @staticmethod
     def gather_evidence(case: CaseRecord) -> Dict[str, Any]:
+        from agents.prompts import maybe_strip_flags
+
         phy = case.get_phy_packet()
         return {
             "monitored_node": case.monitored_node,
             "session_id": case.session_id,
             "duration_s": case.duration_s,
-            "signal_profile": analyze_signal_profile(phy),
-            "mobility_profile": analyze_mobility_profile(phy),
-            "queue_profile": analyze_queue_congestion(case.get_mac_queue_packet()),
-            "forwarding_profile": analyze_forwarding_outcomes(case.get_forwarding_packet()),
-            "blockchain_profile": analyze_blockchain_reputation(case.get_blockchain_packet()),
+            "signal_profile": maybe_strip_flags(analyze_signal_profile(phy)),
+            "mobility_profile": maybe_strip_flags(analyze_mobility_profile(phy)),
+            "queue_profile": maybe_strip_flags(analyze_queue_congestion(case.get_mac_queue_packet())),
+            "forwarding_profile": maybe_strip_flags(analyze_forwarding_outcomes(case.get_forwarding_packet())),
+            "blockchain_profile": maybe_strip_flags(analyze_blockchain_reputation(case.get_blockchain_packet())),
             "missing_evidence": missing_evidence(case),
         }
 
